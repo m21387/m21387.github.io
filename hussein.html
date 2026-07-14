@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسين وزينب | دعوة زفاف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181310;
+    --ink-soft:#2a221c;
+    --gold:#c9a34e;
+    --gold-soft:#e2c483;
+    --rose:#c98a72;
+    --cream:#f6ecd9;
+    --cream-dim:#e8dcc0;
+    --line: rgba(201,163,78,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--ink);
+    color: var(--cream);
+    font-family:'Tajawal', sans-serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 30%;
+    filter: saturate(1.05);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(24,19,16,0.15) 0%, rgba(24,19,16,0.05) 30%, rgba(24,19,16,0.55) 68%, rgba(24,19,16,0.96) 100%);
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    padding: 0 6vw 7vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.9rem;
+    animation: rise 1.4s ease-out both;
+  }
+  @keyframes rise{
+    from{opacity:0; transform:translateY(24px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .eyebrow{
+    font-size:0.82rem;
+    letter-spacing:0.35em;
+    color: var(--gold-soft);
+    font-weight:500;
+    text-transform:uppercase;
+  }
+  .names{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size: clamp(2.6rem, 9vw, 5rem);
+    line-height:1.15;
+    color: var(--cream);
+    text-shadow: 0 2px 24px rgba(0,0,0,0.5);
+  }
+  .amp{
+    display:inline-block;
+    color: var(--gold);
+    font-size:0.7em;
+    margin:0 0.15em;
+    transform: translateY(-0.05em);
+  }
+  .hero-sub{
+    font-size:0.98rem;
+    color: var(--cream-dim);
+    letter-spacing:0.04em;
+  }
+  .hero-line{
+    width:1px; height:44px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    margin-top:0.6rem;
+    animation: stretch 1.8s ease-out 0.4s both;
+  }
+  @keyframes stretch{ from{height:0;} to{height:44px;} }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{
+    padding: 4.2rem 6vw;
+    position:relative;
+  }
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:0.9rem;
+    margin: 0 auto 2.4rem;
+    max-width:340px;
+  }
+  .divider .bar{ height:1px; flex:1; background: var(--line); }
+  .divider .lamp{
+    width:14px; height:14px;
+    border:1.5px solid var(--gold);
+    border-radius:2px;
+    position:relative;
+    transform: rotate(45deg);
+  }
+  .divider .lamp::after{
+    content:"";
+    position:absolute; left:50%; top:100%;
+    width:1px; height:10px;
+    background: var(--gold);
+    transform: translateX(-50%) rotate(-45deg);
+    transform-origin: top;
+  }
+
+  .section-title{
+    text-align:center;
+    font-family:'Aref Ruqaa', serif;
+    font-size: clamp(1.6rem, 4.2vw, 2.3rem);
+    color: var(--gold-soft);
+    margin-bottom:0.6rem;
+  }
+  .section-sub{
+    text-align:center;
+    color: var(--cream-dim);
+    font-size:0.92rem;
+    max-width:480px;
+    margin:0 auto 2.6rem;
+    line-height:1.9;
+  }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown{
+    display:flex;
+    justify-content:center;
+    gap: clamp(0.6rem, 3vw, 1.6rem);
+    flex-wrap:wrap;
+    max-width:480px;
+    margin: 0 auto;
+  }
+  .cd-cell{
+    background: var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:10px;
+    width: 74px;
+    padding: 0.9rem 0;
+    text-align:center;
+  }
+  .cd-num{
+    font-family:'Aref Ruqaa', serif;
+    font-size:1.9rem;
+    color: var(--gold);
+    display:block;
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-label{
+    font-size:0.68rem;
+    color: var(--cream-dim);
+    letter-spacing:0.05em;
+    margin-top:0.3rem;
+    display:block;
+  }
+
+  /* ---------- DETAILS ---------- */
+  .details{
+    background: var(--ink-soft);
+  }
+  .detail-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:1.1rem;
+    max-width:520px;
+    margin: 0 auto;
+  }
+  @media (max-width:480px){ .detail-grid{grid-template-columns:1fr;} }
+  .detail-card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.5rem 1.2rem;
+    text-align:center;
+    background: rgba(201,163,78,0.04);
+    transition: border-color .3s, transform .3s;
+  }
+  .detail-card:hover{ border-color: var(--gold); transform: translateY(-3px); }
+  .detail-icon{ font-size:1.5rem; color: var(--gold); margin-bottom:0.5rem; display:block;}
+  .detail-title{ font-weight:700; font-size:1rem; color:var(--cream); margin-bottom:0.3rem;}
+  .detail-text{ font-size:0.87rem; color: var(--cream-dim); line-height:1.8;}
+  .map-link{
+    display:inline-block;
+    margin-top:0.7rem;
+    font-size:0.78rem;
+    color: var(--gold-soft);
+    text-decoration:none;
+    border-bottom:1px solid var(--gold-soft);
+    padding-bottom:1px;
+  }
+
+  /* ---------- QUOTE ---------- */
+  .quote-section{ text-align:center; }
+  .quote{
+    font-family:'Aref Ruqaa', serif;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    color: var(--rose);
+    max-width:560px;
+    margin:0 auto;
+    line-height:2.1;
+  }
+  .quote-src{
+    margin-top:0.8rem;
+    font-size:0.78rem;
+    color: var(--cream-dim);
+    letter-spacing:0.1em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding: 3rem 6vw 6.5rem;
+    border-top:1px solid var(--line);
+  }
+  .footer-names{
+    font-family:'Aref Ruqaa', serif;
+    font-size:1.5rem;
+    color: var(--gold-soft);
+    margin-bottom:0.4rem;
+  }
+  .footer-date{
+    font-size:0.82rem;
+    color: var(--cream-dim);
+    margin-bottom:1.6rem;
+  }
+  .credit{
+    font-size:0.72rem;
+    color: rgba(232,220,192,0.55);
+    letter-spacing:0.03em;
+  }
+  .credit b{ color: var(--gold-soft); font-weight:600; }
+
+  /* ---------- WHATSAPP FAB ---------- */
+  .wa-fab{
+    position:fixed;
+    bottom:22px;
+    left:22px;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    background:#25D366;
+    color:#0b1a10;
+    text-decoration:none;
+    padding:0.7rem 1rem;
+    border-radius:999px;
+    font-size:0.8rem;
+    font-weight:700;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    transition: transform .25s ease;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  .wa-fab:hover{ transform: scale(1.06); }
+  .wa-fab svg{ width:20px; height:20px; flex-shrink:0; }
+  @keyframes pulse{
+    0%,100%{ box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 0 0 rgba(37,211,102,0.5);}
+    50%{ box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 0 10px rgba(37,211,102,0);}
+  }
+
+  a:focus-visible, .wa-fab:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <!-- تم استبدال رابط الصورة المكسور بصورة افتراضية مناسبة -->
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="خلفية حفل الزفاف">
+    <div class="hero-content">
+      <span class="eyebrow">دعوة زفاف</span>
+      <h1 class="names">حسين <span class="amp">&</span> زينب</h1>
+      <p class="hero-sub">يسعدنا حضوركم لتشاركونا فرحة العمر</p>
+      <div class="hero-line"></div>
+    </div>
+  </section>
+
+  <!-- قسم العداد التنازلي -->
+  <section class="countdown-section">
+    <div class="divider">
+      <div class="bar"></div>
+      <div class="lamp"></div>
+      <div class="bar"></div>
+    </div>
+    <h2 class="section-title">المتبقي على الحفل</h2>
+    <p class="section-sub">أيام تفصلنا عن جمع الشمل، يسعدنا أن نراكم قريباً</p>
+    <div class="countdown">
+      <div class="cd-cell">
+        <span class="cd-num" id="days">00</span>
+        <span class="cd-label">أيام</span>
+      </div>
+      <div class="cd-cell">
+        <span class="cd-num" id="hours">00</span>
+        <span class="cd-label">ساعة</span>
+      </div>
+      <div class="cd-cell">
+        <span class="cd-num" id="minutes">00</span>
+        <span class="cd-label">دقيقة</span>
+      </div>
+      <div class="cd-cell">
+        <span class="cd-num" id="seconds">00</span>
+        <span class="cd-label">ثانية</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التفاصيل -->
+  <section class="details">
+    <div class="divider">
+      <div class="bar"></div>
+      <div class="lamp"></div>
+      <div class="bar"></div>
+    </div>
+    <h2 class="section-title">تفاصيل الحفل</h2>
+    <p class="section-sub">كل ما تحتاج لمعرفته حول الزمان والمكان</p>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <span class="detail-icon">📅</span>
+        <h3 class="detail-title">التاريخ والوقت</h3>
+        <p class="detail-text">الخميس، 15 أكتوبر 2026<br>الساعة 8:00 مساءً</p>
+      </div>
+      <div class="detail-card">
+        <span class="detail-icon">📍</span>
+        <h3 class="detail-title">المكان</h3>
+        <p class="detail-text">قاعة الفرح الملكية<br>شارع النيل، القاهرة</p>
+        <a href="https://maps.google.com" target="_blank" class="map-link">عرض الموقع على الخريطة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الاقتباس العربي اللطيف -->
+  <section class="quote-section">
+    <div class="divider">
+      <div class="bar"></div>
+      <div class="lamp"></div>
+      <div class="bar"></div>
+    </div>
+    <p class="quote">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"</p>
+    <p class="quote-src">سورة الروم - الآية 21</p>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <h3 class="footer-names">حسين & زينب</h3>
+    <p class="footer-date">15.10.2026</p>
+    <p class="credit">تم تصميمه بكل حب لـ <b>حسين وزينب</b></p>
+  </footer>
+
+  <!-- زر الواتساب العائم للتأكيد -->
+  <a href="https://wa.me/201234567890?text=أود%20تأكيد%20حضوري%20لحفل%20الزفاف" target="_blank" class="wa-fab">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.733-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.966C16.59 2.01 14.15 1.01 11.99 1.01c-5.444 0-9.866 4.372-9.87 9.802 0 1.708.475 3.378 1.379 4.881l-1.015 3.708 3.825-.989zM16.5 13.5c-.3-.15-1.762-.872-2.036-.973-.274-.1-.474-.15-.674.15-.2.3-.774.973-.95 1.173-.175.2-.35.225-.65.075-.3-.15-1.265-.467-2.41-1.485-.89-.795-1.49-1.77-1.665-2.07-.175-.3-.02-.463.13-.613.135-.135.3-.35.45-.525.15-.175.2-.3.3-.5s.05-.375-.025-.525C8.95 8.1 8.32 6.55 8.06 5.925c-.252-.61-.508-.528-.696-.538-.18-.01-.387-.01-.594-.01s-.543.078-.828.39c-.285.311-1.088 1.063-1.088 2.593 0 1.53 1.114 3.01 1.27 3.21.155.203 2.19 3.344 5.305 4.69.74.32 1.318.51 1.768.653.743.236 1.419.203 1.953.123.595-.089 1.762-.72 2.01-.1416.248-.697.248-1.147.173-1.223-.075-.075-.275-.15-.575-.3z"/>
+    </svg>
+    تأكيد الحضور
+  </a>
+
+  <!-- كود تشغيل العداد التنازلي تلقائياً -->
+  <script>
+    // حدد تاريخ الزفاف هنا (صيغة: السنة, الشهر - 1, اليوم, الساعة, الدقيقة)
+    // ملاحظة: شهر أكتوبر هو رقم 9 في الجافاسكريبت لأن العد يبدأ من 0
+    const weddingDate = new Date(2026, 9, 15, 20, 0, 0).getTime();
+
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      // حساب الوقت للأيام والساعات والدقائق والثواني
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) /Normally I can help with things like this, but I don't seem to have access to that content. You can try again or ask me for something else.
